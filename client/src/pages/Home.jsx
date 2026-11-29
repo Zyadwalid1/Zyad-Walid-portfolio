@@ -80,11 +80,11 @@ const Home = () => {
   };
 
   const stats = [
-    { icon: Calendar, label: t('about.experience'), value: profile?.stats?.yearsOfExperience || 0 },
-    { icon: Briefcase, label: t('about.projects'), value: profile?.stats?.projectsCompleted || 0 },
-    { icon: Users, label: t('about.clients'), value: profile?.stats?.happyClients || 0 },
-    { icon: Award, label: t('about.awards'), value: profile?.stats?.awards || 0 },
-  ];
+    { icon: Calendar, label: t('about.experience'), value: profile?.stats?.yearsOfExperience },
+    { icon: Briefcase, label: t('about.projects'), value: profile?.stats?.projectsCompleted },
+    { icon: Users, label: t('about.clients'), value: profile?.stats?.happyClients },
+    { icon: Award, label: t('about.awards'), value: profile?.stats?.awards },
+  ].filter((s) => s.value !== null && s.value !== undefined);
 
   // Show skeleton loader while fetching profile data
   if (isLoading) {
