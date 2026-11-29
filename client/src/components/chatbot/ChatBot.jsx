@@ -97,33 +97,38 @@ const ChatBot = () => {
     }
   };
 
-  // Parse markdown links and make them clickable
+  // Parse markdown links and **bold** segments for rendering
   const parseMessageContent = (content) => {
-    // Match markdown links: [text](url)
-    const markdownLinkRegex = /\[([^\]]+)\]\(([^)]+)\)/g;
+    // Match markdown links [text](url) and **bold** segments
+    const tokenRegex = /\[([^\]]+)\]\(([^)]+)\)|\*\*([^*]+)\*\*/g;
     const parts = [];
     let lastIndex = 0;
     let match;
 
-    while ((match = markdownLinkRegex.exec(content)) !== null) {
-      // Add text before the link
+    while ((match = tokenRegex.exec(content)) !== null) {
+      // Add text before the token
       if (match.index > lastIndex) {
         parts.push({
           type: 'text',
           content: content.substring(lastIndex, match.index)
         });
       }
-      
-      // Add the link
-      parts.push({
-        type: 'link',
-        text: match[1],
-        url: match[2]
-      });
-      
+
+      if (match[3] !== undefined) {
+        // **bold**
+        parts.push({ type: 'bold', content: match[3] });
+      } else {
+        // [text](url) link
+        parts.push({
+          type: 'link',
+          text: match[1],
+          url: match[2]
+        });
+      }
+
       lastIndex = match.index + match[0].length;
     }
-    
+
     // Add remaining text
     if (lastIndex < content.length) {
       parts.push({
@@ -131,7 +136,7 @@ const ChatBot = () => {
         content: content.substring(lastIndex)
       });
     }
-    
+
     return parts.length > 0 ? parts : [{ type: 'text', content }];
   };
 
@@ -247,8 +252,11 @@ const ChatBot = () => {
                         ? 'bg-primary-500 text-white'
                         : 'bg-surface border border-primary-500/20'
                     }`}>
-                      <div className="text-sm whitespace-pre-wrap">
+                      <div className="text-sm whitespace-pre-wrap" dir="auto" style={{ textAlign: 'start' }}>
                         {parseMessageContent(message.content).map((part, idx) => {
+                          if (part.type === 'bold') {
+                            return <strong key={idx} className="font-semibold">{part.content}</strong>;
+                          }
                           if (part.type === 'link') {
                             return (
                               <a
