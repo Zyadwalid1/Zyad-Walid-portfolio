@@ -83,8 +83,14 @@ app.get('/health', (req, res) => {
 // On the Vercel API deployment the client build is absent, so this is a no-op there.
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const clientDist = path.join(__dirname, '..', 'client', 'dist');
+const clientPublic = path.join(__dirname, '..', 'client', 'public');
 if (fs.existsSync(clientDist)) {
   app.use(express.static(clientDist));
+  // Source assets (images, icons, fonts) also resolve without a built dist,
+  // e.g. on hosts that skip the client build step.
+  if (fs.existsSync(clientPublic)) {
+    app.use(express.static(clientPublic));
+  }
   // SPA fallback for any non-API route
   app.get(/^(?!\/api|\/health).*/, (req, res) => {
     res.sendFile(path.join(clientDist, 'index.html'));
