@@ -230,13 +230,13 @@ export const chat = async (req, res) => {
 
     // Initialize the model with fallback
     let model;
-    let modelName = 'gemini-2.0-flash-exp';
+    let modelName = 'gemini-3.5-flash-lite';
     
     try {
       model = genAI.getGenerativeModel({ model: modelName });
     } catch (error) {
       // Fallback to stable model if experimental is unavailable
-      modelName = 'gemini-1.5-flash';
+      modelName = 'gemini-3.1-flash-lite';
       model = genAI.getGenerativeModel({ model: modelName });
     }
 
@@ -269,7 +269,7 @@ export const chat = async (req, res) => {
       // If overloaded, try fallback model
       if (error.status === 503 || error.message?.includes('overloaded')) {
         console.log('Primary model overloaded, trying fallback...');
-        const fallbackModel = genAI.getGenerativeModel({ model: 'gemini-1.5-flash' });
+        const fallbackModel = genAI.getGenerativeModel({ model: 'gemini-3.1-flash-lite' });
         result = await fallbackModel.generateContent(conversationHistory);
       } else {
         throw error;
