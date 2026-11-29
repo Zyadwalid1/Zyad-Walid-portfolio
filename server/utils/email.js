@@ -7,7 +7,7 @@ const createTransporter = () => {
   // For development, you can use Gmail or any SMTP service
   // For production, use services like SendGrid, Mailgun, etc.
   
-  return nodemailer.createTransporter({
+  return nodemailer.createTransport({
     service: 'gmail', // or use SMTP settings
     auth: {
       user: process.env.EMAIL_USER, // Your email
