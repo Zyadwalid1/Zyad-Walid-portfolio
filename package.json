@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "build": "cd server && npm install && cd ../client && npm install --include=dev && npm run build",
-    "postinstall": "if [ \"$HOSTINGER_CLIENT_BUILD\" = \"1\" ]; then cd client && npm install --include=dev && npm run build; fi",
+    "postinstall": "if [ \"$HOSTINGER_CLIENT_BUILD\" = \"1\" ]; then cd client && npm install --include=dev && npm run build && echo hostinger-built-$(date +%s) > dist/.hostinger-built; fi",
     "start": "cd server && node start.js"
   },
   "engines": {
