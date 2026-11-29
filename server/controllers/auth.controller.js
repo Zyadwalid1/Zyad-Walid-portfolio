@@ -8,6 +8,10 @@ export const register = async (req, res) => {
   try {
     const { email, password, name } = req.body;
 
+    // Public self-registration is disabled. The initial admin is created offline
+    // (direct DB access), never through this public endpoint.
+    return res.status(403).json({ message: 'Registration is closed.' });
+
     // Check if user exists
     const userExists = await User.findOne({ email });
 
