@@ -12,7 +12,7 @@ const Footer = () => {
     { icon: Linkedin, href: 'https://www.linkedin.com/in/zyad-walid', label: 'LinkedIn', color: 'hover:bg-[#0077b5]' },
     { icon: Facebook, href: 'https://www.facebook.com/zyad.walid.zezo/', label: 'Facebook', color: 'hover:bg-[#1877F2]' },
     { icon: Instagram, href: 'https://www.instagram.com/zyad_walid18/', label: 'Instagram', color: 'hover:bg-[#E4405F]' },
-    { icon: Mail, href: 'mailto:your@email.com', label: 'Email', color: 'hover:bg-primary-500' },
+    { icon: Mail, href: 'mailto:zyad.walid.dev@gmail.com', label: 'Email', color: 'hover:bg-primary-500' },
   ];
 
   const footerLinks = [
